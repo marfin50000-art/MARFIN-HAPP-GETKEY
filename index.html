@@ -1,34 +1,290 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100820"><title>MARFIN HAPP GET KEY</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100820">
+<title>MARFIN HAPP GET KEY</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#38205c,#100820 55%);color:#fff;font-family:Arial,sans-serif;display:grid;place-items:center;padding:22px}
-.card{width:min(100%,440px);background:#171126;border:1px solid #493568;border-radius:22px;padding:28px;box-shadow:0 18px 55px #0008}
-.logo{color:#c6a3ff;font-weight:800;letter-spacing:2px}.sub{color:#b9adc9;font-size:14px;line-height:1.6}
-h1{font-size:26px;margin:12px 0}.field{width:100%;padding:15px;border-radius:12px;border:1px solid #594477;background:#0f0b19;color:#fff;font-size:16px;margin:10px 0}
-button{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#8b4de8,#bb75ff);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
-#result{margin-top:16px;padding:13px;border-radius:12px;background:#241a35;line-height:1.6;overflow-wrap:anywhere}.small{font-size:12px;color:#a99bbd;margin-top:18px}
-</style></head>
-<body><main class="card">
-<div class="logo">✦ MARFIN STORE</div><h1>HAPP GET KEY</h1>
-<p class="sub">Masukkan kode akses yang kamu dapatkan dari admin untuk memeriksa masa aktifnya.</p>
-<input id="key" class="field" placeholder="MASUKKAN KEY" autocomplete="off">
-<button id="check">VERIFIKASI KEY</button>
-<div id="result" role="status">Status: menunggu verifikasi.</div>
-<p class="small">Sistem kode akses MARFIN. Key ini bukan konfigurasi server atau akun proxy Happ.</p>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(
+    circle at top,
+    #38205c,
+    #100820 65%
+  );
+  color: white;
+  font-family: Arial, sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.card {
+  width: min(100%, 440px);
+  background: #171126;
+  border: 1px solid #493568;
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 18px 55px #0008;
+}
+
+.logo {
+  color: #c6a3ff;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: 27px;
+  margin: 15px 0;
+}
+
+.sub {
+  color: #b9adc9;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.field {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #594477;
+  background: #0f0b19;
+  color: white;
+  font-size: 16px;
+  margin: 12px 0;
+  outline: none;
+}
+
+.field:focus {
+  border-color: #bb75ff;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #8b4de8, #bb75ff);
+  color: white;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#result {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #241a35;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.success {
+  border: 1px solid #22c55e;
+  color: #86efac;
+}
+
+.error {
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+}
+
+.download {
+  display: block;
+  margin-top: 16px;
+  padding: 16px;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  font-weight: 800;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+}
+
+.download:hover {
+  opacity: 0.9;
+}
+
+.small {
+  font-size: 12px;
+  color: #a99bbd;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+[hidden] {
+  display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+  <div class="logo">✦ MARFIN STORE</div>
+
+  <h1>HAPP GET KEY</h1>
+
+  <p class="sub">
+    Masukkan kode akses yang kamu dapatkan
+    dari admin untuk membuka akses download
+    Happ APK.
+  </p>
+
+  <input
+    id="key"
+    class="field"
+    type="text"
+    placeholder="MASUKKAN KEY"
+    autocomplete="off"
+    autocapitalize="characters"
+  >
+
+  <button id="check">
+    VERIFIKASI KEY
+  </button>
+
+  <div id="result" role="status" aria-live="polite">
+    Status: menunggu verifikasi.
+  </div>
+
+  <a
+    id="download"
+    class="download"
+    href="https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk"
+    target="_blank"
+    rel="noopener noreferrer"
+    hidden
+  >
+    DOWNLOAD HAPP APK
+  </a>
+
+  <p class="small">
+    MARFIN STORE ACCESS SYSTEM<br>
+    Download Happ APK melalui link resmi GitHub Happ.
+    Key bukan konfigurasi server atau akun proxy Happ.
+  </p>
+
 </main>
+
 <script>
-const result=document.getElementById('result');
-document.getElementById('check').addEventListener('click',async()=>{
- const key=document.getElementById('key').value.trim();
- if(!key){result.textContent='Masukkan key terlebih dahulu.';return;}
- result.textContent='Memeriksa key...';
- try{
-  const r=await fetch('/api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});
-  const d=await r.json();
-  result.textContent=d.valid?`KEY AKTIF • Berlaku sampai: ${new Date(d.expiresAt).toLocaleString('id-ID')}`:(d.message||'Key tidak valid.');
- }catch(e){result.textContent='Tidak dapat menghubungi server. Coba lagi nanti.';}
+const keyInput = document.getElementById("key");
+const checkButton = document.getElementById("check");
+const result = document.getElementById("result");
+const download = document.getElementById("download");
+
+function hideDownload() {
+  download.hidden = true;
+}
+
+async function verifyKey() {
+  const key = keyInput.value.trim();
+
+  hideDownload();
+  result.className = "";
+
+  if (!key) {
+    result.textContent = "Masukkan key terlebih dahulu.";
+    result.className = "error";
+    return;
+  }
+
+  checkButton.disabled = true;
+  checkButton.textContent = "MEMERIKSA KEY...";
+
+  result.textContent = "Sedang memverifikasi key ke server...";
+
+  try {
+    const response = await fetch("/api/verify", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      cache: "no-store",
+      body: JSON.stringify({
+        key: key.toUpperCase()
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.valid) {
+      result.textContent =
+        data.message || "Key salah atau sudah kedaluwarsa.";
+
+      result.className = "error";
+      return;
+    }
+
+    const expiry = new Date(data.expiresAt);
+
+    if (
+      !Number.isFinite(expiry.getTime()) ||
+      Date.now() >= expiry.getTime()
+    ) {
+      result.textContent = "Masa aktif key sudah berakhir.";
+      result.className = "error";
+      return;
+    }
+
+    result.innerHTML = "";
+
+    const heading = document.createElement("strong");
+    heading.textContent = "✓ KEY BERHASIL DIVERIFIKASI";
+
+    const date = document.createElement("div");
+    date.textContent =
+      "Berlaku sampai: " +
+      expiry.toLocaleString("id-ID");
+
+    result.appendChild(heading);
+    result.appendChild(date);
+
+    result.className = "success";
+
+    download.hidden = false;
+
+  } catch (error) {
+    result.textContent =
+      "Tidak dapat menghubungi server. Coba lagi nanti.";
+
+    result.className = "error";
+
+  } finally {
+    checkButton.disabled = false;
+    checkButton.textContent = "VERIFIKASI KEY";
+  }
+}
+
+checkButton.addEventListener("click", verifyKey);
+
+keyInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    verifyKey();
+  }
 });
-</script></body></html>
+
+keyInput.addEventListener("input", hideDownload);
+</script>
+
+</body>
+ </html>
+ 
