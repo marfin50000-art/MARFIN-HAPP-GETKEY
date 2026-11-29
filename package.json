@@ -1,0 +1,7 @@
+{
+  "name": "marfin-happ-getkey",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MARFIN STORE key access system",
+  "engines": { "node": ">=18" }
+}
