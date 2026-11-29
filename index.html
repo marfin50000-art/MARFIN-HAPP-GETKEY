@@ -1,190 +1,4 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100820">
-<title>MARFIN HAPP GET KEY</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: radial-gradient(
-    circle at top,
-    #38205c,
-    #100820 65%
-  );
-  color: white;
-  font-family: Arial, sans-serif;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-}
-
-.card {
-  width: min(100%, 440px);
-  background: #171126;
-  border: 1px solid #493568;
-  border-radius: 22px;
-  padding: 28px;
-  box-shadow: 0 18px 55px #0008;
-}
-
-.logo {
-  color: #c6a3ff;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-h1 {
-  font-size: 27px;
-  margin: 15px 0;
-}
-
-.sub {
-  color: #b9adc9;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.field {
-  width: 100%;
-  padding: 15px;
-  border-radius: 12px;
-  border: 1px solid #594477;
-  background: #0f0b19;
-  color: white;
-  font-size: 16px;
-  margin: 12px 0;
-  outline: none;
-}
-
-.field:focus {
-  border-color: #bb75ff;
-}
-
-button {
-  width: 100%;
-  padding: 15px;
-  border: 0;
-  border-radius: 12px;
-  background: linear-gradient(90deg, #8b4de8, #bb75ff);
-  color: white;
-  font-weight: 800;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-#result {
-  margin-top: 16px;
-  padding: 14px;
-  border-radius: 12px;
-  background: #241a35;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-  font-size: 14px;
-}
-
-.success {
-  border: 1px solid #22c55e;
-  color: #86efac;
-}
-
-.error {
-  border: 1px solid #ef4444;
-  color: #fca5a5;
-}
-
-.download {
-  display: block;
-  margin-top: 16px;
-  padding: 16px;
-  text-align: center;
-  text-decoration: none;
-  color: white;
-  font-weight: 800;
-  border-radius: 12px;
-  background: linear-gradient(90deg, #16a34a, #22c55e);
-}
-
-.download:hover {
-  opacity: 0.9;
-}
-
-.small {
-  font-size: 12px;
-  color: #a99bbd;
-  margin-top: 20px;
-  line-height: 1.6;
-}
-
-[hidden] {
-  display: none !important;
-}
-</style>
-</head>
-
-<body>
-
-<main class="card">
-
-  <div class="logo">✦ MARFIN STORE</div>
-
-  <h1>HAPP GET KEY</h1>
-
-  <p class="sub">
-    Masukkan kode akses yang kamu dapatkan
-    dari admin untuk membuka akses download
-    Happ APK.
-  </p>
-
-  <input
-    id="key"
-    class="field"
-    type="text"
-    placeholder="MASUKKAN KEY"
-    autocomplete="off"
-    autocapitalize="characters"
-  >
-
-  <button id="check">
-    VERIFIKASI KEY
-  </button>
-
-  <div id="result" role="status" aria-live="polite">
-    Status: menunggu verifikasi.
-  </div>
-
-  <a
-    id="download"
-    class="download"
-    href="https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk"
-    target="_blank"
-    rel="noopener noreferrer"
-    hidden
-  >
-    DOWNLOAD HAPP APK
-  </a>
-
-  <p class="small">
-    MARFIN STORE ACCESS SYSTEM<br>
-    Download Happ APK melalui link resmi GitHub Happ.
-    Key bukan konfigurasi server atau akun proxy Happ.
-  </p>
-
-</main>
-
 <script>
 const keyInput = document.getElementById("key");
 const checkButton = document.getElementById("check");
@@ -209,19 +23,14 @@ async function verifyKey() {
 
   checkButton.disabled = true;
   checkButton.textContent = "MEMERIKSA KEY...";
-
   result.textContent = "Sedang memverifikasi key ke server...";
 
   try {
     const response = await fetch("/api/verify", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: { "Content-Type": "application/json" },
       cache: "no-store",
-      body: JSON.stringify({
-        key: key.toUpperCase()
-      })
+      body: JSON.stringify({ key: key.toUpperCase() })
     });
 
     const data = await response.json();
@@ -229,43 +38,80 @@ async function verifyKey() {
     if (!response.ok || !data.valid) {
       result.textContent =
         data.message || "Key salah atau sudah kedaluwarsa.";
-
       result.className = "error";
       return;
     }
 
     const expiry = new Date(data.expiresAt);
 
-    if (
-      !Number.isFinite(expiry.getTime()) ||
-      Date.now() >= expiry.getTime()
-    ) {
+    if (!Number.isFinite(expiry.getTime()) ||
+        Date.now() >= expiry.getTime()) {
       result.textContent = "Masa aktif key sudah berakhir.";
       result.className = "error";
       return;
     }
 
-    result.innerHTML = "";
+    result.replaceChildren();
 
     const heading = document.createElement("strong");
     heading.textContent = "✓ KEY BERHASIL DIVERIFIKASI";
 
     const date = document.createElement("div");
     date.textContent =
-      "Berlaku sampai: " +
-      expiry.toLocaleString("id-ID");
+      "Berlaku sampai: " + expiry.toLocaleString("id-ID");
 
-    result.appendChild(heading);
-    result.appendChild(date);
-
+    result.append(heading, date);
     result.className = "success";
-
     download.hidden = false;
+
+    const subStatus = document.createElement("div");
+    subStatus.textContent = "Menyiapkan Subscription URL...";
+    subStatus.style.marginTop = "12px";
+    result.appendChild(subStatus);
+
+    try {
+      const subResponse = await fetch("/api/subscription-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+        body: JSON.stringify({ key: key.toUpperCase() })
+      });
+
+      const subData = await subResponse.json();
+
+      if (!subResponse.ok || !subData.success) {
+        subStatus.textContent =
+          subData.message || "Subscription URL belum tersedia.";
+        return;
+      }
+
+      if (!subData.configured) {
+        subStatus.textContent =
+          "Provider belum dikonfigurasi oleh admin.";
+        return;
+      }
+
+      const subscriptionUrl =
+        new URL(subData.subscriptionUrl, window.location.origin).href;
+
+      const link = document.createElement("a");
+      link.href = subscriptionUrl;
+      link.textContent = "BUKA SUBSCRIPTION URL";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className = "subscription-url";
+
+      subStatus.textContent = "Subscription URL berhasil dibuat:";
+      result.appendChild(link);
+
+    } catch (error) {
+      subStatus.textContent =
+        "Gagal menyiapkan Subscription URL. Coba lagi nanti.";
+    }
 
   } catch (error) {
     result.textContent =
       "Tidak dapat menghubungi server. Coba lagi nanti.";
-
     result.className = "error";
 
   } finally {
@@ -277,14 +123,9 @@ async function verifyKey() {
 checkButton.addEventListener("click", verifyKey);
 
 keyInput.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    verifyKey();
-  }
+  if (event.key === "Enter") verifyKey();
 });
 
 keyInput.addEventListener("input", hideDownload);
-</script>
-
-</body>
- </html>
- 
+    </script>
+    
